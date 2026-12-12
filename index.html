@@ -754,7 +754,7 @@ let map,g,active,visible,marks={};
 function fit(){if(map&&visible.length)map.fitBounds(visible.map(point),{padding:[34,34],maxZoom:15,animate:false})}
 if(window.L){
 $('map').textContent='';map=L.map('map').setView([23.7,121],7);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心｜臺灣通用電子地圖</a>'}).addTo(map);
 g=(L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:36,showCoverageOnHover:false,iconCreateFunction:o=>L.divIcon({className:'group',html:o.getChildCount(),iconSize:[36,36]})}):L.layerGroup()).addTo(map);
 let ctrl=L.control({position:'topright'});ctrl.onAdd=()=>{let b=document.createElement('button');b.className='back';b.textContent='顯示全部結果';b.onclick=fit;L.DomEvent.disableClickPropagation(b);return b};ctrl.addTo(map);
 }
@@ -777,4 +777,5 @@ if(map){let m=L.marker(point(r),{title:r[1],icon:L.divIcon({className:'pin',icon
 fit()}
 document.querySelector('form').oninput=draw;$('reset').onclick=()=>{type=q.value=c.value=y.value='';nav.scrollLeft=0;only.checked=false;draw()};draw()
 </script></html>
+
 
