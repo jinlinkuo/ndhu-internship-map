@@ -28,7 +28,7 @@ form section{margin-top:0}.spot .leaflet-popup-content{margin:12px 16px}.place{f
 </style><header><div><small>國立東華大學　臺灣文化學系</small><h1>臺灣文化產業<span>實習探索平台</span></h1><div>110–115 學年　51 個單位 · 41 篇報導</div></div></header><nav aria-label="產業類型"></nav>
 <main><aside><form onsubmit="return false"><select id=industry aria-label="產業類型"></select><section><select id=y aria-label="實習學年"><option value="">全部學年</option></select><select id=c aria-label="縣市"><option value="">全部縣市</option></select><button id=reset type=button>重設</button></section>
 </form>
-<div id=list></div><footer>歷年實習紀錄，非當期招募資訊。地點以實習時為準。<br>資料整理／郭俊麟　·　<a href="internships.csv" download>下載單位清單</a></footer></aside><div id=map aria-label="實習地點">地圖載入中，若無法連線仍可使用清單查詢。</div></main>
+<div id=list></div><footer>歷年實習紀錄，非當期招募資訊。地點以實習時為準。<br>資料整理／郭俊麟</footer></aside><div id=map aria-label="實習地點">地圖載入中，若無法連線仍可使用清單查詢。</div></main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const rows=[
@@ -792,6 +792,7 @@ if(map){let m=L.marker(point(r),{title:r[1],icon:L.divIcon({className:'pin',icon
 fit()}
 document.querySelector('form').oninput=draw;$('reset').onclick=()=>{type=c.value=y.value='';nav.scrollLeft=0;draw()};draw()
 </script></html>
+
 
 
 
