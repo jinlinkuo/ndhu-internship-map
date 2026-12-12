@@ -21,8 +21,12 @@ article{border-color:#dbe7f4}article button{padding:12px 19px}.info a,.group{bac
 @media(max-width:740px){header{height:clamp(96px,29vw,132px);background-size:100% 100%,auto 100%;background-position:center,right center;padding-left:12px}
 header small{font-size:10px;letter-spacing:0}header div:last-child{font-size:9px;letter-spacing:0}h1{font-size:20px;margin:2px 0}h1 span{display:table}header>div{background:linear-gradient(90deg,#f5fcff 72%,transparent);padding-right:12px}nav{flex-wrap:nowrap;scrollbar-width:thin}#map{height:34%}footer{padding:3px 10px}article button{padding:8px 13px}form{padding:6px 10px}}
 @media(max-height:540px){header{height:78px}header small,header div:last-child{display:none}h1{font-size:19px}nav{flex-wrap:nowrap}body{min-height:610px}}@media(max-width:740px){nav{display:none}#industry{display:block;width:100%;margin-bottom:5px}}@media(min-width:741px){#industry{display:none}}</style>
-<header><div><small>國立東華大學　臺灣文化學系</small><h1>臺灣文化產業<span>實習探索平台</span></h1><div>110–115 學年　51 個單位 · 41 篇報導</div></div></header><nav aria-label="產業類型"></nav>
-<main><aside><form onsubmit="return false"><select id=industry aria-label="產業類型"></select><input id=q type=search placeholder="搜尋單位、地點或主題，例如「考古」" aria-label="關鍵字"><section><select id=y aria-label="實習學年"><option value="">全部學年</option></select><select id=c aria-label="縣市"><option value="">全部縣市</option></select><button id=reset type=button>重設</button></section>
+<style>
+form section{margin-top:0}.spot .leaflet-popup-content{margin:12px 16px}.place{font:14px/1.5 system-ui;color:#254562}.place b{display:block;padding-right:10px;font-size:16px;color:#123b69}.place small{color:#23619e;letter-spacing:0}.links{display:flex;gap:7px;margin-top:8px}.place .links a{flex:1;padding:9px 0;background:#1264b2;color:white;border-radius:7px;text-align:center;text-decoration:none;font-weight:600}.place .links a+a{background:#08745a}.info a.report{padding:8px 11px}.info b{font-size:14px}
+@media(max-width:740px){.spot .leaflet-popup-content{margin:8px 12px}.place small{display:none}.place,.place b{font-size:13px;line-height:1.35}.links{margin-top:5px}.place .links a{padding:10px 0}.leaflet-container:has(.spot) .back{visibility:hidden}}
+@media(max-width:740px){#map{min-height:220px}body{min-height:660px}}
+</style><header><div><small>國立東華大學　臺灣文化學系</small><h1>臺灣文化產業<span>實習探索平台</span></h1><div>110–115 學年　51 個單位 · 41 篇報導</div></div></header><nav aria-label="產業類型"></nav>
+<main><aside><form onsubmit="return false"><select id=industry aria-label="產業類型"></select><section><select id=y aria-label="實習學年"><option value="">全部學年</option></select><select id=c aria-label="縣市"><option value="">全部縣市</option></select><button id=reset type=button>重設</button></section>
 <div id=stats><label><input id=only type=checkbox> 只看有訪視報導</label><b id=count aria-live=polite></b></div></form>
 <div id=list></div><footer>歷年實習紀錄，非當期招募資訊。地點以實習時為準。<br>資料整理／郭俊麟　·　<a href="internships.csv" download>下載單位清單</a></footer></aside><div id=map aria-label="實習地點">地圖載入中，若無法連線仍可使用清單查詢。</div></main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -743,7 +747,7 @@ const rows=[
   "https://ts.ndhu.edu.tw/p/406-1058-261336,r6564.php?Lang=zh-tw"
  ]
 ];
-const $=id=>document.getElementById(id),q=$('q'),y=$('y'),c=$('c'),only=$('only'),list=$('list'),norm=s=>s.replaceAll('台','臺').toLowerCase().replace(/\s/g,''),city=r=>norm(r[4].slice(0,3)).replace('花蓮市','花蓮縣'),years=['113','114','114','115'],reports=r=>r.slice(8).filter((u,i)=>u&&(!y.value||years[i]==y.value)),point=r=>[+r[6],+r[5]];
+const $=id=>document.getElementById(id),y=$('y'),c=$('c'),only=$('only'),list=$('list'),norm=s=>s.replaceAll('台','臺').toLowerCase().replace(/\s/g,''),city=r=>norm(r[4].slice(0,3)).replace('花蓮市','花蓮縣'),years=['113','114','114','115'],reports=r=>r.slice(8).filter((u,i)=>u&&(!y.value||years[i]==y.value)),point=r=>[+r[6],+r[5]];
 for(let i=115;i>=110;i--)y.add(new Option(i+' 學年',i));
 for(let s of [...new Set(rows.map(city))].sort((a,b)=>a.localeCompare(b,'zh-TW')))c.add(new Option(s,s));
 const tags=[["地方創生","圖書與文化教育","觀光與遊憩"],["地方創生","藝文展演與設計"],["社區營造","地方創生"],["博物館與文化資產","圖書與文化教育"],["數位科技與空間資訊"],["地方創生","觀光與遊憩"],["藝文展演與設計"],["數位科技與空間資訊","圖書與文化教育"],["研究與專業服務"],["研究與專業服務","社區營造"],["圖書與文化教育"],["研究與專業服務"],["研究與專業服務","藝文展演與設計"],["圖書與文化教育"],["地方創生","博物館與文化資產"],["博物館與文化資產"],["博物館與文化資產","觀光與遊憩"],["數位科技與空間資訊"],["博物館與文化資產","圖書與文化教育"],["社區營造","地方創生"],["地方創生","觀光與遊憩"],["博物館與文化資產"],["社區營造"],["地方創生","觀光與遊憩"],["博物館與文化資產","藝文展演與設計"],["社區營造"],["社區營造"],["博物館與文化資產"],["博物館與文化資產"],["博物館與文化資產","觀光與遊憩"],["圖書與文化教育","觀光與遊憩"],["藝文展演與設計"],["博物館與文化資產","圖書與文化教育"],["博物館與文化資產","藝文展演與設計"],["博物館與文化資產","社區營造"],["博物館與文化資產","圖書與文化教育"],["博物館與文化資產","藝文展演與設計"],["地方創生","觀光與遊憩"],["地方創生","圖書與文化教育"],["研究與專業服務","數位科技與空間資訊"],["藝文展演與設計","觀光與遊憩"],["藝文展演與設計","圖書與文化教育"],["研究與專業服務"],["博物館與文化資產"],["博物館與文化資產"],["觀光與遊憩"],["研究與專業服務"],["博物館與文化資產","觀光與遊憩"],["圖書與文化教育"],["地方創生","觀光與遊憩"],["圖書與文化教育"]],types=["博物館與文化資產","地方創生","社區營造","數位科技與空間資訊","藝文展演與設計","觀光與遊憩","圖書與文化教育","研究與專業服務"],nav=document.querySelector('nav'),getTags=r=>tags[r[0]-1];
@@ -751,31 +755,43 @@ let type='';const industry=$('industry');industry.oninput=()=>{type=industry.val
 for(const name of ['',...types]){
 industry.add(new Option(name||'全部產業類型',name));let b=document.createElement('button');b.textContent=name||'全部產業';b.setAttribute('aria-pressed',!name);b.onclick=()=>{type=name;draw()};nav.append(b)}
 let map,g,active,visible,marks={};
-function fit(){if(map&&visible.length)map.fitBounds(visible.map(point),{padding:[34,34],maxZoom:15,animate:false})}
+function fit(){if(map)map.closePopup();if(map&&visible.length)map.fitBounds(visible.map(point),{padding:[34,34],maxZoom:15,animate:false})}
 if(window.L){
 $('map').textContent='';map=L.map('map').setView([23.7,121],7);
 L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心｜臺灣通用電子地圖</a>'}).addTo(map);
-g=(L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:36,showCoverageOnHover:false,iconCreateFunction:o=>L.divIcon({className:'group',html:o.getChildCount(),iconSize:[36,36]})}):L.layerGroup()).addTo(map);
-let ctrl=L.control({position:'topright'});ctrl.onAdd=()=>{let b=document.createElement('button');b.className='back';b.textContent='顯示全部結果';b.onclick=fit;L.DomEvent.disableClickPropagation(b);return b};ctrl.addTo(map);
+g=(L.markerClusterGroup?L.markerClusterGroup({disableClusteringAtZoom:16,maxClusterRadius:36,showCoverageOnHover:false,iconCreateFunction:o=>L.divIcon({className:'group',html:o.getChildCount(),iconSize:[36,36]})}):L.layerGroup()).addTo(map);
+let ctrl=L.control({position:'topright'});ctrl.onAdd=()=>{let b=document.createElement('button');b.className='back';b.textContent='顯示全部結果';b.onclick=()=>{clearChoice();fit()};L.DomEvent.disableClickPropagation(b);return b};ctrl.addTo(map);
 }
 function link(u,t,cls=''){return '<a rel="noopener noreferrer" target="_blank" class="'+cls+'" href="'+u+'">'+t+' ↗</a>'}
+function clearChoice(){
+if(active){active.className='';active.querySelector('.info')?.remove();active.firstChild.setAttribute('aria-expanded','false');active=null}
+if(map)map.closePopup()
+}
 function pick(r){
-if(active){active.className='';active.querySelector('.info').remove();active.firstChild.setAttribute('aria-expanded','false')}
+clearChoice();
 active=$('row'+r[0]);active.className='open';active.firstChild.setAttribute('aria-expanded','true');
 let info=document.createElement('div');info.className='info';
-info.innerHTML='<p>'+r[3]+'</p><p class="meta">'+r[4]+(r[0]==18?'（原表座標與地址可能不符，請以地址查詢）':'')+'</p>'+link(r[7],({4:'園區網站',18:'企業資料',46:'觀光署資料',49:'圖書館資料',51:'圖書館資料'})[r[0]]||'相關網站')+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]==18?r[4]:point(r).join(',')),'查看位置')+'<br>'+r.slice(8).map((u,i)=>u?link(u,years[i]+' 訪視報導'+(i==2?' ②':i==1&&r[10]?' ①':''),'report'):'').join('');
-active.append(info);list.scrollTop=list.scrollTop+active.getBoundingClientRect().top-list.getBoundingClientRect().top;
-if(map){map.eachLayer(l=>{if(l instanceof L.Tooltip)map.removeLayer(l)});map.setView(point(r),18,{animate:false});L.tooltip({direction:'top',offset:[0,-10]}).setLatLng(point(r)).setContent(r[1]).addTo(map)}
-}
+let locationHTML='<div class="place"><b>'+r[1]+'</b><div>'+r[4]+(r[0]==18?'（座標待核，請以地址為準）':'')+'</div><small>'+getTags(r).join(' · ')+'</small><div class="links">'+link(r[7],({18:'企業資料',46:'觀光署資料'})[r[0]]||'相關網站')+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]==18?r[4]:point(r).join(',')),'查看位置')+'</div></div>';
+let news=r.slice(8).map((u,i)=>u?link(u,years[i]+' 學年'+(i==2?' ②':i==1&&r[10]?' ①':''),'report'):'').join('');
+info.innerHTML='<p>'+r[3]+'</p>'+(news?'<b>實習訪視報導</b><div>'+news+'</div>':'<small>尚無訪視報導</small>')+(map?'':locationHTML);
+active.append(info);list.scrollTop+=active.getBoundingClientRect().top-list.getBoundingClientRect().top;
+if(map){
+map.setView(point(r),16,{animate:false});
+let width=Math.min(280,map.getSize().x-126);
+L.popup({className:'spot',minWidth:width,maxWidth:width,offset:[0,-9],autoPan:false}).setLatLng(point(r)).setContent(locationHTML).openOn(map);
+let box=document.querySelector('.spot').getBoundingClientRect(),frame=$('map').getBoundingClientRect();
+map.panBy([0,Math.min(0,Math.floor(box.top-frame.top-9))],{animate:false})
+}}
 function draw(){industry.value=type;
-[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',type===(types[i-1]||'')));active=null;list.replaceChildren();if(map){map.eachLayer(l=>{if(l instanceof L.Tooltip)map.removeLayer(l)});g.clearLayers()}
-visible=rows.filter(r=>(!type||getTags(r).includes(type))&&(!y.value||r[2].includes(y.value))&&(!c.value||city(r)==c.value)&&(!only.checked||reports(r).length)&&norm(r[1]+r[3]+r[4]+city(r)+getTags(r).join("")).includes(norm(q.value)));
+[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',type===(types[i-1]||'')));active=null;list.replaceChildren();if(map){map.closePopup();g.clearLayers()}
+visible=rows.filter(r=>(!type||getTags(r).includes(type))&&(!y.value||r[2].includes(y.value))&&(!c.value||city(r)==c.value)&&(!only.checked||reports(r).length));
 $('count').textContent=visible.length+' 個單位 · '+visible.reduce((n,r)=>n+reports(r).length,0)+' 篇報導';
 if(!visible.length)list.innerHTML='<center>查無符合條件的單位，請調整篩選條件。</center>';
-for(let r of visible){let a=document.createElement('article');a.id='row'+r[0];let n=reports(r).length;a.innerHTML='<button aria-expanded="false"><div class="meta">'+city(r)+(n?'<em>'+n+' 篇報導</em>':'')+'</div><strong>'+r[1]+'</strong><span class="meta">'+r[2]+' 學年</span><div>'+getTags(r).map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></button>';a.firstChild.onclick=()=>pick(r);list.append(a);
+for(let r of visible){let a=document.createElement('article');a.id='row'+r[0];let n=reports(r).length;a.innerHTML='<button aria-expanded="false"><div class="meta">'+city(r)+(n?'<em>'+n+' 篇報導</em>':'')+'</div><strong>'+r[1]+'</strong><span class="meta">'+r[2]+' 學年</span><div>'+getTags(r).map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></button>';a.firstChild.onclick=()=>active===a&&(!map||document.querySelector('.spot'))?clearChoice():pick(r);list.append(a);
 if(map){let m=L.marker(point(r),{title:r[1],icon:L.divIcon({className:'pin',iconSize:[18,18]})}).on('click',()=>pick(r));g.addLayer(m)}}
 fit()}
-document.querySelector('form').oninput=draw;$('reset').onclick=()=>{type=q.value=c.value=y.value='';nav.scrollLeft=0;only.checked=false;draw()};draw()
+document.querySelector('form').oninput=draw;$('reset').onclick=()=>{type=c.value=y.value='';nav.scrollLeft=0;only.checked=false;draw()};draw()
 </script></html>
+
 
 
